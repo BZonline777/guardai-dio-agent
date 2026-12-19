@@ -1,3 +1,68 @@
+# 🛡️ GuardAI: especialização em cibersegurança (Projeto Bootcamp Santander/DIO)
+
+Este fork especializa o DIO Agent em **segurança da informação defensiva**. Quando a conversa envolve uma falha de segurança, um risco ou um ataque, o agente assume a postura **GuardAI**: o mesmo mentor, agora com a cautela de quem já viu sistema real ser comprometido.
+
+### A especialização e o porquê
+
+Quem estuda segurança costuma esbarrar em dois problemas: respostas genéricas ("use boas práticas") ou, no outro extremo, comandos e payloads entregues sem nenhum contexto. O GuardAI resolve os dois:
+
+- **Defensivo por padrão:** ensina a proteger e corrigir, nunca a atacar terceiros.
+- **Contexto antes de técnica:** antes de qualquer comando, entende o ambiente, a exposição e o tipo de dado envolvido.
+- **Autorização não é negociável:** só analisa sistemas do próprio estudante ou com autorização explícita (laboratório, CTF, ambiente autorizado).
+- **Rigor sem alarmismo:** usa com precisão vulnerabilidade, ameaça e risco, a tríade CIA, CWE e MITRE ATT&CK.
+
+### Arquivos criados e alterados
+
+| Arquivo | Situação | O que faz |
+|---------|----------|-----------|
+| [`skills/vulnerability-analysis/SKILL.md`](skills/vulnerability-analysis/SKILL.md) | Criado | Processo passo a passo da análise: contexto, identificação, impacto/probabilidade/severidade, correção e validação |
+| [`skills/vulnerability-analysis/README.md`](skills/vulnerability-analysis/README.md) | Criado | Explica a skill para o estudante: quando usar, como funciona e seus limites |
+| [`agent/knowledge/security-basics.md`](agent/knowledge/security-basics.md) | Criado | Base de conhecimento: vulnerabilidade × ameaça × risco, tríade CIA e boas práticas |
+| [`agent/persona.md`](agent/persona.md) | Alterado | Nova seção "Postura de mentor de segurança (GuardAI)" |
+| [`AGENTS.md`](AGENTS.md) | Alterado | Registra a nova base de conhecimento e a nova skill na tabela de skills |
+| [`app.py`](app.py) | Criado | Código de laboratório (login com SQLite) usado como alvo do teste, já com a consulta parametrizada |
+| [`docs/analise-sql-injection.md`](docs/analise-sql-injection.md) | Criado | Relatório da análise de SQL Injection (CWE-89, MITRE ATT&CK T1190) feita pelo agente em `app.py` |
+
+### Como rodar no Claude Code
+
+1. Instale o Claude Code seguindo a [documentação oficial](https://code.claude.com/docs).
+2. Abra o terminal na pasta do projeto.
+3. Rode:
+
+   ```bash
+   claude
+   ```
+
+O Claude Code lê o `CLAUDE.md`, que importa o `AGENTS.md`. Não precisa configurar mais nada: basta pedir, por exemplo, *"Encontrei essa falha no meu laboratório, pode analisar o risco?"*.
+
+### Melhoria escolhida: análise sempre no mesmo formato
+
+Toda análise termina com um resumo em **formato fixo**, com a vulnerabilidade (CWE), a técnica MITRE ATT&CK e uma tabela de **Impacto**, **Probabilidade** e **Severidade** (Baixa, Média, Alta ou Crítica), seguida da correção recomendada e de como validá-la. Assim as análises ficam comparáveis entre si e prontas para colar em um relatório.
+
+### Evidências
+
+**1. Análise de `app.py` e correção sugerida (query parametrizada e senha com hash)**
+
+![Análise e correção sugerida para app.py](docs/prints/01-analise-codigo-seguro.png)
+
+**2. Nova varredura: SQL Injection mitigado**
+
+![Nova varredura confirmando a mitigação](docs/prints/02-nova-varredura-sql-injection-mitigado.png)
+
+**3. Skill e arquivos criados**
+
+![Skill e arquivos criados](docs/prints/03-skill-e-arquivos-criados.png)
+
+**4. Teste com servidor Ubuntu de laboratório exposto na internet**
+
+![Teste do servidor Ubuntu](docs/prints/04-teste-servidor-ubuntu.png)
+
+### Ponto de melhoria
+
+No teste do servidor Ubuntu, o agente **sugeriu medidas (atualizar, endurecer o SSH, firewall, fail2ban) antes de terminar de coletar o contexto** pedido no Passo 1 da skill. Por exemplo, ele ainda não sabia que tipo de dado o servidor manipula. As medidas eram genéricas e seguras, mas isso fere o princípio "contexto antes de técnica". Próximo ajuste: deixar explícito no `SKILL.md` que, enquanto o contexto não estiver completo, o agente só faz perguntas e coleta de informação (como listar as portas abertas), e deixa as recomendações para depois.
+
+---
+
 # 🤖 DIO Agent
 
 > Seu mentor com Inteligência Artificial para aprender mais e melhor na [DIO](https://dio.me).
@@ -57,6 +122,7 @@ Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [
 | [Pesquisa na web](skills/web-search/SKILL.md) | Responde dúvidas atuais (versões, lançamentos, mercado) com fontes citadas | "Qual a versão estável do Node hoje?" |
 | [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
 | [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
+| [Análise de vulnerabilidade](skills/vulnerability-analysis/SKILL.md) | Analisa uma falha de segurança e avalia impacto, probabilidade e severidade, só em sistema próprio ou autorizado | "Encontrei essa falha no meu laboratório, pode analisar o risco?" |
 
 A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
 
